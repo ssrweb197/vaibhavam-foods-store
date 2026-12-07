@@ -43,6 +43,12 @@ const cartClose=document.getElementById("cartClose");if(cartClose)cartClose.oncl
 const overlay=document.getElementById("overlay");if(overlay)overlay.onclick=closeCart;
 const menuToggle=document.getElementById("menuToggle");if(menuToggle)menuToggle.onclick=()=>document.getElementById("mobileMenu").classList.toggle("show");
 document.querySelectorAll(".mobile-menu a").forEach(a=>a.onclick=()=>document.getElementById("mobileMenu").classList.remove("show"));
+const filterToggle=document.getElementById("filterToggle");
+if(filterToggle)filterToggle.onclick=()=>{const panel=document.getElementById("filterPanel");panel.classList.toggle("show");filterToggle.setAttribute("aria-expanded",panel.classList.contains("show")?"true":"false")};
+const favFilter=document.getElementById("favouritesOnly");
+if(favFilter)favFilter.onchange=()=>render(favFilter.checked?pageProducts.filter(p=>p.tag==="FAVOURITE"||p.tag==="POPULAR"):pageProducts);
+const clearFilters=document.getElementById("clearFilters");
+if(clearFilters)clearFilters.onclick=()=>{if(favFilter)favFilter.checked=false;render(pageProducts)};
 const sortProducts=document.getElementById("sortProducts");if(sortProducts)sortProducts.onchange=e=>{let list=[...pageProducts];if(e.target.value==="low")list.sort((a,b)=>(a.basePrice||a.price)-(b.basePrice||b.price));if(e.target.value==="high")list.sort((a,b)=>(b.basePrice||b.price)-(a.basePrice||a.price));if(e.target.value==="new")list.reverse();render(list)};
 const searchToggle=document.getElementById("searchToggle");if(searchToggle)searchToggle.onclick=()=>{document.getElementById("searchPanel").classList.add("show");document.getElementById("searchInput").focus()};
 const searchClose=document.getElementById("searchClose");if(searchClose)searchClose.onclick=()=>document.getElementById("searchPanel").classList.remove("show");
