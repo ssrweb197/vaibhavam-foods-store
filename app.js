@@ -43,7 +43,7 @@ function closeCart(){document.getElementById("cartDrawer")?.classList.remove("op
 const cartToggle=document.getElementById("cartToggle");if(cartToggle)cartToggle.onclick=openCart;
 const cartClose=document.getElementById("cartClose");if(cartClose)cartClose.onclick=closeCart;
 const overlay=document.getElementById("overlay");if(overlay)overlay.onclick=closeCart;
-const menuToggle=document.getElementById("menuToggle");if(menuToggle)menuToggle.onclick=()=>document.getElementById("mobileMenu").classList.toggle("show");
+const menuToggle=document.getElementById("menuToggle");const mobileMenu=document.getElementById("mobileMenu");if(menuToggle&&mobileMenu){menuToggle.onclick=()=>mobileMenu.classList.toggle("show");document.addEventListener("click",e=>{if(mobileMenu.classList.contains("show")&&!mobileMenu.contains(e.target)&&!menuToggle.contains(e.target))mobileMenu.classList.remove("show")});document.addEventListener("keydown",e=>{if(e.key==="Escape")mobileMenu.classList.remove("show")})}
 document.querySelectorAll(".mobile-menu a").forEach(a=>a.onclick=()=>document.getElementById("mobileMenu").classList.remove("show"));
 const filterToggle=document.getElementById("filterToggle");
 if(filterToggle)filterToggle.onclick=()=>{const panel=document.getElementById("filterPanel");panel.classList.toggle("show");filterToggle.setAttribute("aria-expanded",panel.classList.contains("show")?"true":"false")};
