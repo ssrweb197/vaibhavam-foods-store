@@ -26,3 +26,36 @@
 .empty-category p{color:var(--muted);margin-bottom:24px}
 .empty-icon{font-size:42px;color:#c28a36}
 @media(max-width:800px){.category-home .category{min-height:210px}.category-hero{padding-top:30px}.category-products{padding-top:35px}}
+
+
+/* Compact homepage and direct product navigation */
+.hero{min-height:0;padding:42px 20px 54px}
+.hero-mark{margin-bottom:10px}
+.hero-mark img{width:112px;height:116px}
+.telugu{margin:8px 0 18px}
+.hero h1{margin:12px 0}
+.hero-buttons{margin-top:24px}
+#categories.section{padding-top:42px;padding-bottom:48px}
+.category-home .category{min-height:190px}
+.category-home .category-art{height:105px}
+.mobile-menu{max-height:calc(100dvh - 90px);overflow:auto}
+@media(max-width:800px){
+ .hero{min-height:0;padding:34px 18px 42px}
+ .hero-mark{flex-direction:column;gap:2px;margin-bottom:8px}
+ .hero-mark img{width:96px;height:96px}
+ .hero-brand{font-size:34px}
+ .hero-foods{font-size:12px}
+ .hero h1{font-size:34px;margin:10px 0}
+ .hero-copy{font-size:15px;margin:8px 0}
+ .hero-buttons{margin-top:18px}
+ #categories.section{padding:34px 16px 40px}
+ .category-home .category{min-height:155px;padding:14px}
+ .category-home .category-art{height:78px;font-size:48px}
+ .category-open{font-size:11px;margin-top:6px}
+}
+@media(max-width:460px){
+ .hero-buttons{flex-direction:row;max-width:none;margin:18px auto 0}
+ .hero-buttons .btn{width:min(100%,280px)}
+ .hero-mark img{width:88px;height:88px}
+ .hero-brand{font-size:31px}
+}
