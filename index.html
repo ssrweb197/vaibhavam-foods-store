@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#321b10">
+<title>Vaibhavam Foods | సంప్రదాయ వైభవం</title>
+<meta name="description" content="Vaibhavam Foods — traditional podulu, pachhallu and pindivantalu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="announcement">A taste of tradition, delivered to your doorstep</div>
+<header class="header">
+ <button class="icon-btn menu-btn" aria-label="Open menu" id="menuToggle">☰</button>
+ <a class="brand" href="index.html"><span class="brand-art"><img src="assets/grandmother-lineart-clear-transparent.png" alt=""></span><span class="brand-name">Vaibhavam<small>FOODS</small></span></a>
+ <nav class="desktop-nav"><a href="#categories">Shop</a><a href="#story">Our Story</a><a href="#contact">Contact</a></nav>
+ <div class="header-actions"><a class="icon-btn" href="#categories" aria-label="Browse categories">⌕</a></div>
+</header>
+<div class="mobile-menu" id="mobileMenu"><a href="#categories">Shop Categories</a><a href="#story">Our Story</a><a href="#contact">Contact</a></div>
+<section class="hero" id="home"><div class="hero-pattern"></div><div class="hero-inner">
+ <div class="hero-mark"><img src="assets/grandmother-lineart-clear-gold.png" alt="Traditional line illustration"><div><div class="hero-brand">Vaibhavam</div><div class="hero-foods">— FOODS —</div></div></div>
+ <div class="telugu">సంప్రదాయ వైభవం</div><p class="eyebrow">TRADITIONAL FLAVOURS · TELUGU HOME STYLE</p>
+ <h1>Vaibhavam Foods</h1><p class="hero-copy">Traditional tastes, lovingly brought to your table.</p>
+ <div class="hero-buttons"><a class="btn btn-gold" href="#categories">Explore Categories</a><a class="btn btn-outline" href="#story">Our Story</a></div>
+ </div><div class="hero-bottom"></div></section>
+<section class="section" id="categories">
+ <div class="section-heading"><div><span class="kicker">THE VAIBHAVAM COLLECTION</span><h2>Shop by category</h2><p>Choose a category to explore its products.</p></div></div>
+ <div class="categories category-home">
+  <a class="category" href="podulu.html"><span class="category-art art-red">✺</span><b>Podulu</b><small>Traditional spice powders</small><span class="category-open">Explore collection →</span></a>
+  <a class="category" href="pachhallu.html"><span class="category-art art-green">❋</span><b>Pachhallu</b><small>Andhra-style pickles</small><span class="category-open">Explore collection →</span></a>
+  <a class="category" href="pindivantalu.html"><span class="category-art art-gold">✽</span><b>Pindivantalu</b><small>Traditional sweets & snacks</small><span class="category-open">Explore collection →</span></a>
+ </div>
+</section>
+<section class="story section" id="story"><div class="story-art"><img src="assets/grandmother-lineart-clear-transparent.png" alt="Traditional food preparation illustration"></div><div class="story-copy"><span class="kicker">OUR STORY</span><h2>Rooted in tradition.<br><em>Made for today.</em></h2><p>Vaibhavam Foods celebrates the familiar flavours of Telugu homes — the aroma of roasted spices, the comfort of a favourite podi and the joy of sharing food with family.</p></div></section>
+<section class="newsletter section" id="contact"><div><span class="kicker">STAY CONNECTED</span><h2>Bring tradition to your table.</h2><p>For product enquiries and launch updates, contact us.</p></div><a class="btn btn-dark" href="mailto:hello@vaibhavamfoods.example">Email us</a></section>
+<footer class="footer"><div class="footer-brand">Vaibhavam <small>FOODS</small></div><p>సంప్రదాయ వైభవం</p><div class="footer-links"><a href="index.html">Home</a><a href="podulu.html">Podulu</a><a href="pachhallu.html">Pachhallu</a><a href="pindivantalu.html">Pindivantalu</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><small>© <span id="year"></span> Vaibhavam Foods. All rights reserved.</small><p class="disclaimer">Preview store. Product availability, food licence details, prices and checkout will be added before sales begin.</p></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('menuToggle').onclick=()=>document.getElementById('mobileMenu').classList.toggle('show');document.querySelectorAll('.mobile-menu a').forEach(a=>a.onclick=()=>document.getElementById('mobileMenu').classList.remove('show'));</script>
+</body></html>
