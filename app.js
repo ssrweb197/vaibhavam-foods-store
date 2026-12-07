@@ -66,7 +66,17 @@ if(detailRoot){
    <div class="detail-price" id="detailPrice">${money(p.grams?priceFor(p,grams):p.price)}</div><p class="tax-note">Sample catalogue price · ${p.grams?formatWeight(grams):p.weight}</p>
    ${p.grams?`<div class="detail-size-label">CHOOSE A SIZE <span id="chosenSize">${formatWeight(grams)}</span></div><div class="detail-sizes">${p.grams.map(g=>`<button class="detail-size ${g===grams?'active':''}" data-size="${g}">${formatWeight(g)}<span>${money(priceFor(p,g))}</span></button>`).join("")}</div>`:''}
    <div class="quantity-row"><span>Quantity</span><div class="quantity-control"><button id="qtyMinus" aria-label="Decrease quantity">−</button><b id="qtyValue">1</b><button id="qtyPlus" aria-label="Increase quantity">+</button></div></div>
-   <button class="detail-add" id="detailAdd">Add to cart</button><p class="detail-note">Product catalogue preview. Final availability, delivery and payment details will be confirmed before orders open.</p></div></div>`;
+   <button class="detail-add" id="detailAdd">Add to cart</button><p class="detail-note">Product catalogue preview. Final availability, delivery and payment details will be confirmed before orders open.</p></div></div>
+   <section class="vf-product-notes" aria-label="More about this product">
+    <div class="vf-notes-heading"><span>THE VAIBHAVAM TOUCH</span><h2>A little more about your pick</h2><p>Simple details to help you choose and enjoy it.</p></div>
+    <div class="vf-notes-grid">
+     <article class="vf-note-card vf-note-feature"><span class="vf-note-number">01</span><div><small>GOOD WITH</small><h3>Serving idea</h3><p>${({1:"Try it with hot rice and a little ghee, or enjoy it with idli and dosa.",2:"Enjoy alongside hot rice, idli or dosa.",3:"Serve with warm rice and ghee, or as a side with your South Indian breakfast.",4:"Pair with hot rice, idli or dosa for a tasty meal.",5:"A classic partner for plain rice and curd rice.",6:"Enjoy as a sweet treat during tea time or family celebrations."})[p.id]}</p></div></article>
+     <article class="vf-note-card"><span class="vf-note-number">02</span><div><small>WHAT'S INSIDE</small><h3>Ingredients & nutrition</h3><p>We’ll add the confirmed ingredient list and nutrition details from the final product label.</p></div></article>
+     <article class="vf-note-card"><span class="vf-note-number">03</span><div><small>KEEP IT FRESH</small><h3>Storage</h3><p>Please follow the storage and best-before information printed on the product pack.</p></div></article>
+     <article class="vf-note-card"><span class="vf-note-number">04</span><div><small>ORDER INFORMATION</small><h3>Delivery & support</h3><p>Delivery timelines, shipping charges and support details will be shown here before orders open.</p></div></article>
+    </div>
+    <div class="vf-review-strip"><div><span>YOUR WORDS MATTER</span><h3>Customer notes</h3><p>Customer reviews will appear here once orders begin.</p></div><span class="vf-review-mark">✳</span></div>
+   </section>`;
   detailRoot.querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{grams=Number(b.dataset.size);detailRoot.querySelectorAll("[data-size]").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("chosenSize").textContent=formatWeight(grams);document.getElementById("detailPrice").textContent=money(priceFor(p,grams));document.querySelector(".tax-note").textContent="Sample catalogue price · "+formatWeight(grams)});
   document.getElementById("qtyMinus").onclick=()=>{qty=Math.max(1,qty-1);document.getElementById("qtyValue").textContent=qty};
   document.getElementById("qtyPlus").onclick=()=>{qty=Math.min(20,qty+1);document.getElementById("qtyValue").textContent=qty};
