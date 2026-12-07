@@ -1,29 +1,24 @@
-name: Publish Vaibhavam Foods website
+name: Validate Vaibhavam Foods website
 on:
   push:
     branches: [main]
   workflow_dispatch:
-permissions:
-  contents: write
+
 jobs:
-  publish:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-      - name: Extract website files
+
+      - name: Verify website files and category images
         run: |
-          unzip -o Vaibhavam-Foods-Category-Based-Website.zip -d .
-          rm -f Vaibhavam-Foods-Category-Based-Website.zip
-          rm -f README.txt CLOUDFLARE-DEPLOYMENT.txt
-      - name: Commit website files to main
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Publish Vaibhavam Foods category website"
-            git push
-          fi
+          set -eu
+          test -f index.html
+          test -f app.js
+          test -f styles.css
+          test -f pachhallu.html
+          test -f assets/pachhallu-category.jpg
+          test -f assets/karivepaku-podi-photo.jpg
+          test -f assets/pindivantalu-category.jpg
+          echo "Website files and all three category images are present."
