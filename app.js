@@ -3,6 +3,7 @@ const products = [
   {id:2,name:"Karivepaku Podi",category:"Podulu",basePrice:159,grams:[100,250,500],description:"A flavourful curry-leaf podi that makes a lovely accompaniment to rice, idli and dosa.",tag:"FAVOURITE",image:"assets/karivepaku-podi-photo.jpg",detail:"Enjoy the familiar aroma and taste of curry leaves in this Karivepaku Podi. Serve it with hot rice and ghee, or pair it with idli and dosa for a traditional meal."},
   {id:3,name:"Nuvvula Podi",category:"Podulu",basePrice:169,grams:[100,250,500],description:"A sesame podi with a rich, nutty flavour for everyday meals.",tag:"CLASSIC",image:"assets/nuvvula-podi-photo.jpg",detail:"Nuvvula Podi brings the distinctive nutty taste of sesame to your plate. Enjoy it with warm rice and ghee, or serve it as a flavourful side with your favourite South Indian breakfast."},
   {id:4,name:"Palli Podi",category:"Podulu",basePrice:149,grams:[100,250,500],description:"A peanut podi with a satisfying roasted flavour, perfect with rice, idli or dosa.",tag:"POPULAR",image:"assets/palli-podi-photo.jpg",detail:"Palli Podi adds a delicious roasted-peanut flavour to everyday meals. Mix it with hot rice and a little ghee, or enjoy it with idli and dosa."},
+  {id:7,name:"Idli Podi",category:"Podulu",basePrice:null,pricePending:true,grams:[100,250,500],description:"A traditional podi to enjoy with soft idlis and dosas.",tag:"IDLI SPECIAL",art:"podi",detail:"A tasty South Indian podi made to enjoy with idli and dosa. Mix with a little oil or ghee and serve.",ingredients:["Urad dal","Chana dal","White sesame","Red chilli","Curry leaf","Salt"],allergen:"Contains sesame.",heat:"Medium"},
   {id:5,name:"Andhra Avakaya",category:"Pachhallu",basePrice:199,grams:[250,500,1000],description:"A beloved Andhra-style mango pickle to bring a bold, tangy touch to meals.",tag:"PICKLES",image:"assets/avakaya-small.jpg",detail:"Andhra Avakaya is a much-loved mango pickle traditionally enjoyed with curd rice, plain rice and everyday meals. Its bold pickle flavour makes a little serving a memorable part of the plate."},
   {id:6,name:"Traditional Ariselu",category:"Pindivantalu",basePrice:249,grams:[250,500,1000],description:"A traditional Andhra festive sweet made in the style of rice-and-jaggery ariselu.",tag:"FESTIVE",image:"assets/ariselu-small.jpg",detail:"Traditional Ariselu is a cherished festive sweet associated with celebrations and family gatherings. Made in the traditional rice-and-jaggery style, it is a lovely treat to share on special occasions or enjoy with a cup of tea."}
 ];
@@ -20,14 +21,14 @@ function render(list=pageProducts){
  if(!grid)return;
  const count=document.getElementById("productCount"); if(count) count.textContent=list.length+" products";
  grid.innerHTML=list.map(p=>{
-  const grams=p.grams?selectedGrams[p.id]:null, price=p.grams?priceFor(p,grams):p.price;
+  const grams=p.grams?selectedGrams[p.id]:null, price=p.pricePending?null:(p.grams?priceFor(p,grams):p.price);
   const photo=p.image?`<img class="product-photo" src="${p.image}" alt="${p.name}" loading="lazy">`:bowlArt(p.art);
   const sizeText=p.grams?`${p.grams.map(formatWeight).join(" · ")} sizes`:p.weight;
   return `<article class="product-card reference-card">
    <a class="product-visual reference-photo ${p.image?'photo-visual':''}" href="product.html?id=${p.id}" aria-label="View ${p.name}">${p.tag?`<span class="product-tag">${p.tag}</span>`:''}${photo}</a>
    <div class="product-info reference-info"><span class="category-label">${p.category.toUpperCase()}</span><a class="product-title-link" href="product.html?id=${p.id}"><h3>${p.name}</h3></a><p class="reference-size">${sizeText}</p>
    ${p.grams?`<div class="pack-picker" aria-label="Choose pack size">${p.grams.map(g=>`<button type="button" class="pack-option ${g===grams?'selected':''}" onclick="chooseSize(${p.id},${g})">${formatWeight(g)}</button>`).join("")}</div>`:''}
-   <div class="product-bottom"><div><span class="price">${money(price)}</span><small class="sample-note">${grams?formatWeight(grams):p.weight} · sample price</small></div><button class="add-btn" aria-label="Add ${p.name} to cart" onclick="addToCart(${p.id},${grams||0})">+</button></div>
+   <div class="product-bottom"><div><span class="price">${price===null?"Price soon":money(price)}</span><small class="sample-note">${grams?formatWeight(grams):p.weight}${price===null?" · price to be confirmed":" · sample price"}</small></div><button class="add-btn" aria-label="Add ${p.name} to cart" ${p.pricePending?"disabled title=\"Price to be confirmed\"":`onclick="addToCart(${p.id},${grams||0})"`}>+</button></div>
    <a class="view-product" href="product.html?id=${p.id}">View product details →</a></div></article>`;
  }).join("");
 }
@@ -63,10 +64,10 @@ if(detailRoot){
   const photo=p.image?`<img src="${p.image}" alt="${p.name}">`:bowlArt(p.art);
   detailRoot.innerHTML=`<div class="detail-crumb"><a href="index.html">Home</a> / <a href="${p.category==="Podulu"?"podulu.html":p.category==="Pachhallu"?"pachhallu.html":"pindivantalu.html"}">${p.category}</a> / ${p.name}</div>
    <div class="detail-layout"><div class="detail-image">${photo}</div><div class="detail-copy"><span class="category-label">${p.category.toUpperCase()}</span><h1>${p.name}</h1><p class="detail-description">${p.detail||p.description}</p>
-   <div class="detail-price" id="detailPrice">${money(p.grams?priceFor(p,grams):p.price)}</div><p class="tax-note">Sample catalogue price · ${p.grams?formatWeight(grams):p.weight}</p>
+   <div class="detail-price" id="detailPrice">${p.pricePending?"Price to be confirmed":money(p.grams?priceFor(p,grams):p.price)}</div><p class="tax-note">${p.pricePending?"Price will be announced soon":"Sample catalogue price"} · ${p.grams?formatWeight(grams):p.weight}</p>
    ${p.grams?`<div class="detail-size-label">CHOOSE A SIZE <span id="chosenSize">${formatWeight(grams)}</span></div><div class="detail-sizes">${p.grams.map(g=>`<button class="detail-size ${g===grams?'active':''}" data-size="${g}">${formatWeight(g)}<span>${money(priceFor(p,g))}</span></button>`).join("")}</div>`:''}
    <div class="quantity-row"><span>Quantity</span><div class="quantity-control"><button id="qtyMinus" aria-label="Decrease quantity">−</button><b id="qtyValue">1</b><button id="qtyPlus" aria-label="Increase quantity">+</button></div></div>
-   <button class="detail-add" id="detailAdd">Add to cart</button><p class="detail-note">Product catalogue preview. Final availability, delivery and payment details will be confirmed before orders open.</p></div></div>
+   <button class="detail-add" id="detailAdd" ${p.pricePending?"disabled":""}>${p.pricePending?"Price to be announced":"Add to cart"}</button><p class="detail-note">Product catalogue preview. Final availability, delivery and payment details will be confirmed before orders open.</p></div></div>
    <section class="vf-product-notes" aria-label="More about this product">
     <div class="vf-notes-heading"><span>THE VAIBHAVAM TOUCH</span><h2>A little more about your pick</h2><p>Simple details to help you choose and enjoy it.</p></div>
     <div class="vf-notes-grid">
@@ -80,7 +81,7 @@ if(detailRoot){
   detailRoot.querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{grams=Number(b.dataset.size);detailRoot.querySelectorAll("[data-size]").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("chosenSize").textContent=formatWeight(grams);document.getElementById("detailPrice").textContent=money(priceFor(p,grams));document.querySelector(".tax-note").textContent="Sample catalogue price · "+formatWeight(grams)});
   document.getElementById("qtyMinus").onclick=()=>{qty=Math.max(1,qty-1);document.getElementById("qtyValue").textContent=qty};
   document.getElementById("qtyPlus").onclick=()=>{qty=Math.min(20,qty+1);document.getElementById("qtyValue").textContent=qty};
-  document.getElementById("detailAdd").onclick=()=>addToCart(p.id,grams,qty);
+  if(!p.pricePending)document.getElementById("detailAdd").onclick=()=>addToCart(p.id,grams,qty);
  }
 }
 const checkoutBtn=document.getElementById("checkoutBtn");if(checkoutBtn)checkoutBtn.onclick=()=>alert("Checkout is not active yet. Secure payment and order fulfilment will be configured before accepting orders.");
