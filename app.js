@@ -75,3 +75,9 @@ if(detailRoot){
 const checkoutBtn=document.getElementById("checkoutBtn");if(checkoutBtn)checkoutBtn.onclick=()=>alert("Checkout is not active yet. Secure payment and order fulfilment will be configured before accepting orders.");
 const yearEl=document.getElementById("year");if(yearEl)yearEl.textContent=new Date().getFullYear();
 render();saveCart();
+
+const homeFeatured=document.getElementById("homeFeaturedGrid");
+if(homeFeatured){
+ const featured=products.filter(p=>p.category==="Podulu").slice(0,4);
+ homeFeatured.innerHTML=featured.map(p=>`<article class="home-product-card"><a class="home-product-image" href="product.html?id=${p.id}"><img src="${p.image}" alt="${p.name}" loading="lazy"></a><div class="home-product-info"><small>VAIBHAVAM PODULU</small><h3>${p.name}</h3><div class="home-product-bottom"><b>${money(priceFor(p,250))}</b><a href="product.html?id=${p.id}">View details →</a></div></div></article>`).join("");
+}
