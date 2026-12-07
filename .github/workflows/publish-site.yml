@@ -1,0 +1,29 @@
+name: Publish Vaibhavam Foods website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Extract website files
+        run: |
+          unzip -o Vaibhavam-Foods-Category-Based-Website.zip -d .
+          rm -f Vaibhavam-Foods-Category-Based-Website.zip
+          rm -f README.txt CLOUDFLARE-DEPLOYMENT.txt
+      - name: Commit website files to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Vaibhavam Foods category website"
+            git push
+          fi
