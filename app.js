@@ -3,8 +3,8 @@ const products = [
   {id:2,name:"Karivepaku Podi",category:"Podulu",basePrice:159,grams:[100,250,500],description:"A fragrant curry-leaf powder to enjoy with rice or idli.",tag:"FAVOURITE",image:"assets/karivepaku-podi-photo.jpg",detail:"A fragrant curry-leaf podi inspired by familiar Telugu home cooking. Enjoy it with rice, idli or dosa."},
   {id:3,name:"Nuvvula Podi",category:"Podulu",basePrice:169,grams:[100,250,500],description:"A nutty sesame podi inspired by homestyle recipes.",tag:"CLASSIC",image:"assets/nuvvula-podi-photo.jpg",detail:"A traditional sesame-based podi with a nutty flavour, made to accompany everyday meals."},
   {id:4,name:"Palli Podi",category:"Podulu",basePrice:149,grams:[100,250,500],description:"A roasted peanut powder with a familiar traditional taste.",tag:"POPULAR",image:"assets/palli-podi-photo.jpg",detail:"A roasted peanut podi with a familiar homestyle taste. Serve with rice, idli or dosa."},
-  {id:5,name:"Andhra Avakaya",category:"Pachhallu",price:199,weight:"250 g",description:"A catalogue placeholder for a classic Andhra pickle.",tag:"PICKLES",art:"pickle",detail:"A catalogue preview for a classic Andhra mango pickle."},
-  {id:6,name:"Traditional Ariselu",category:"Pindivantalu",price:249,weight:"250 g",description:"A festive sweet category placeholder for your own recipe.",tag:"FESTIVE",art:"sweet",detail:"A catalogue preview for a traditional festive sweet."}
+  {id:5,name:"Andhra Avakaya",category:"Pachhallu",price:199,weight:"250 g",description:"A catalogue placeholder for a classic Andhra pickle.",tag:"PICKLES",image:"assets/avakaya-small.jpg",detail:"Traditional Andhra avakaya mango pickle, shown with a real product photograph."},
+  {id:6,name:"Traditional Ariselu",category:"Pindivantalu",price:249,weight:"250 g",description:"A festive sweet category placeholder for your own recipe.",tag:"FESTIVE",image:"assets/ariselu-small.jpg",detail:"Traditional Andhra ariselu, a festive rice-and-jaggery sweet, shown with a real product photograph."}
 ];
 const selectedGrams = Object.fromEntries(products.filter(p=>p.grams).map(p=>[p.id,250]));
 let cart = [];
