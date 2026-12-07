@@ -3,8 +3,8 @@ const products = [
   {id:2,name:"Karivepaku Podi",category:"Podulu",basePrice:159,grams:[100,250,500],description:"A fragrant curry-leaf powder to enjoy with rice or idli.",tag:"FAVOURITE",image:"assets/karivepaku-podi-photo.jpg",detail:"A fragrant curry-leaf podi inspired by familiar Telugu home cooking. Enjoy it with rice, idli or dosa."},
   {id:3,name:"Nuvvula Podi",category:"Podulu",basePrice:169,grams:[100,250,500],description:"A nutty sesame podi inspired by homestyle recipes.",tag:"CLASSIC",image:"assets/nuvvula-podi-photo.jpg",detail:"A traditional sesame-based podi with a nutty flavour, made to accompany everyday meals."},
   {id:4,name:"Palli Podi",category:"Podulu",basePrice:149,grams:[100,250,500],description:"A roasted peanut powder with a familiar traditional taste.",tag:"POPULAR",image:"assets/palli-podi-photo.jpg",detail:"A roasted peanut podi with a familiar homestyle taste. Serve with rice, idli or dosa."},
-  {id:5,name:"Andhra Avakaya",category:"Pachhallu",price:199,weight:"250 g",description:"A catalogue placeholder for a classic Andhra pickle.",tag:"PICKLES",image:"assets/avakaya-small.jpg",detail:"Traditional Andhra avakaya mango pickle, shown with a real product photograph."},
-  {id:6,name:"Traditional Ariselu",category:"Pindivantalu",price:249,weight:"250 g",description:"A festive sweet category placeholder for your own recipe.",tag:"FESTIVE",image:"assets/ariselu-small.jpg",detail:"Traditional Andhra ariselu, a festive rice-and-jaggery sweet, shown with a real product photograph."}
+  {id:5,name:"Andhra Avakaya",category:"Pachhallu",basePrice:199,grams:[250,500,1000],description:"A catalogue placeholder for a classic Andhra pickle.",tag:"PICKLES",image:"assets/avakaya-small.jpg",detail:"Traditional Andhra avakaya mango pickle, shown with a real product photograph."},
+  {id:6,name:"Traditional Ariselu",category:"Pindivantalu",basePrice:249,grams:[250,500,1000],description:"A festive sweet category placeholder for your own recipe.",tag:"FESTIVE",image:"assets/ariselu-small.jpg",detail:"Traditional Andhra ariselu, a festive rice-and-jaggery sweet, shown with a real product photograph."}
 ];
 const selectedGrams = Object.fromEntries(products.filter(p=>p.grams).map(p=>[p.id,250]));
 let cart = [];
@@ -12,7 +12,8 @@ try { cart = JSON.parse(localStorage.getItem("vaibhavamCart") || "[]"); } catch(
 const grid = document.getElementById("productGrid");
 const pageCategory = document.body.dataset.category || "Podulu";
 const pageProducts = products.filter(p => p.category === pageCategory);
-const priceFor = (p,g) => Math.round(p.basePrice*g/100);
+const priceFor = (p,g) => Math.round(p.basePrice*g/250);
+const formatWeight = g => g >= 1000 ? (g/1000).toFixed(g%1000===0?0:1)+" kg" : g+" g";
 const money = n => "₹"+Number(n).toLocaleString("en-IN");
 function bowlArt(kind){const colors={pickle:"#9d4a2b",sweet:"#bd8a42"};const c=colors[kind]||"#b87936";return `<svg viewBox="0 0 240 180" role="img" aria-label="Decorative bowl"><ellipse cx="120" cy="139" rx="86" ry="16" fill="#c8b29b" opacity=".45"/><path d="M43 78 Q120 111 197 78 L181 133 Q120 164 59 133Z" fill="#9a6747"/><path d="M43 78 Q120 109 197 78 Q190 115 120 119 Q50 115 43 78Z" fill="#f7eee3" stroke="#8a5b3c" stroke-width="4"/><ellipse cx="120" cy="78" rx="77" ry="27" fill="${c}" stroke="#80512f" stroke-width="4"/></svg>`}
 function render(list=pageProducts){
@@ -21,11 +22,11 @@ function render(list=pageProducts){
  grid.innerHTML=list.map(p=>{
   const grams=p.grams?selectedGrams[p.id]:null, price=p.grams?priceFor(p,grams):p.price;
   const photo=p.image?`<img class="product-photo" src="${p.image}" alt="${p.name}" loading="lazy">`:bowlArt(p.art);
-  const sizeText=p.grams?`${p.grams.join(" g · ")} g sizes`:p.weight;
+  const sizeText=p.grams?`${p.grams.map(formatWeight).join(" · ")} sizes`:p.weight;
   return `<article class="product-card reference-card">
    <a class="product-visual reference-photo ${p.image?'photo-visual':''}" href="product.html?id=${p.id}" aria-label="View ${p.name}">${p.tag?`<span class="product-tag">${p.tag}</span>`:''}${photo}</a>
    <div class="product-info reference-info"><span class="category-label">${p.category.toUpperCase()}</span><a class="product-title-link" href="product.html?id=${p.id}"><h3>${p.name}</h3></a><p class="reference-size">${sizeText}</p>
-   ${p.grams?`<div class="pack-picker" aria-label="Choose pack size">${p.grams.map(g=>`<button type="button" class="pack-option ${g===grams?'selected':''}" onclick="chooseSize(${p.id},${g})">${g} g</button>`).join("")}</div>`:''}
+   ${p.grams?`<div class="pack-picker" aria-label="Choose pack size">${p.grams.map(g=>`<button type="button" class="pack-option ${g===grams?'selected':''}" onclick="chooseSize(${p.id},${g})">${formatWeight(g)}</button>`).join("")}</div>`:''}
    <div class="product-bottom"><div><span class="price">${money(price)}</span><small class="sample-note">${grams||p.weight} · sample price</small></div><button class="add-btn" aria-label="Add ${p.name} to cart" onclick="addToCart(${p.id},${grams||0})">+</button></div>
    <a class="view-product" href="product.html?id=${p.id}">View product details →</a></div></article>`;
  }).join("");
@@ -62,8 +63,8 @@ if(detailRoot){
   const photo=p.image?`<img src="${p.image}" alt="${p.name}">`:bowlArt(p.art);
   detailRoot.innerHTML=`<div class="detail-crumb"><a href="index.html">Home</a> / <a href="${p.category==="Podulu"?"podulu.html":p.category==="Pachhallu"?"pachhallu.html":"pindivantalu.html"}">${p.category}</a> / ${p.name}</div>
    <div class="detail-layout"><div class="detail-image">${photo}</div><div class="detail-copy"><span class="category-label">${p.category.toUpperCase()}</span><h1>${p.name}</h1><p class="detail-description">${p.detail||p.description}</p>
-   <div class="detail-price" id="detailPrice">${money(p.grams?priceFor(p,grams):p.price)}</div><p class="tax-note">Sample catalogue price · ${p.grams?grams+" g":p.weight}</p>
-   ${p.grams?`<div class="detail-size-label">CHOOSE A SIZE <span id="chosenSize">${grams} g</span></div><div class="detail-sizes">${p.grams.map(g=>`<button class="detail-size ${g===grams?'active':''}" data-size="${g}">${g} g<span>${money(priceFor(p,g))}</span></button>`).join("")}</div>`:''}
+   <div class="detail-price" id="detailPrice">${money(p.grams?priceFor(p,grams):p.price)}</div><p class="tax-note">Sample catalogue price · ${p.grams?formatWeight(grams):p.weight}</p>
+   ${p.grams?`<div class="detail-size-label">CHOOSE A SIZE <span id="chosenSize">${formatWeight(grams)}</span></div><div class="detail-sizes">${p.grams.map(g=>`<button class="detail-size ${g===grams?'active':''}" data-size="${g}">${formatWeight(g)}<span>${money(priceFor(p,g))}</span></button>`).join("")}</div>`:''}
    <div class="quantity-row"><span>Quantity</span><div class="quantity-control"><button id="qtyMinus" aria-label="Decrease quantity">−</button><b id="qtyValue">1</b><button id="qtyPlus" aria-label="Increase quantity">+</button></div></div>
    <button class="detail-add" id="detailAdd">Add to cart</button><p class="detail-note">Product catalogue preview. Final availability, delivery and payment details will be confirmed before orders open.</p></div></div>`;
   detailRoot.querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{grams=Number(b.dataset.size);detailRoot.querySelectorAll("[data-size]").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("chosenSize").textContent=grams+" g";document.getElementById("detailPrice").textContent=money(priceFor(p,grams));document.querySelector(".tax-note").textContent="Sample catalogue price · "+grams+" g"});
