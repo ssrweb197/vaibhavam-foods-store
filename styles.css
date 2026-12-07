@@ -59,3 +59,94 @@
  .hero-mark img{width:88px;height:88px}
  .hero-brand{font-size:31px}
 }
+
+
+/* Reference-inspired product catalogue and product detail pages */
+.catalog-main{background:#fbf5ec;min-height:75vh;padding-bottom:54px}
+.catalog-intro{text-align:center;padding:26px 22px 24px;max-width:900px;margin:auto}
+.catalog-intro h1{font:600 clamp(38px,6vw,58px) "Playfair Display",serif;margin:0;color:#432718}
+.catalog-intro .ornament{display:flex;align-items:center;justify-content:center;gap:18px;color:#e0a018;letter-spacing:.35em;margin:18px auto}
+.catalog-intro .ornament span{height:1px;width:110px;background:#ead8c6}
+.catalog-intro p{font-size:clamp(15px,2.2vw,19px);line-height:1.65;color:#81736c;margin:0 auto;max-width:760px}
+.catalog-section{max-width:1280px;margin:auto;padding:22px clamp(16px,4vw,42px) 0}
+.catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px;color:#75665e}
+.catalog-toolbar>span{font-size:16px}
+.catalog-actions{display:flex;align-items:center;gap:12px}
+.catalog-actions select,.filter-toggle{height:52px;border:1px solid #e5cbb4;border-radius:28px;background:#fffdf9;padding:0 22px;color:#4a2b1c;font:500 15px "DM Sans";min-width:190px}
+.filter-toggle{min-width:0;cursor:pointer}
+.filter-panel{display:none;background:#fff;border:1px solid #ead8c6;border-radius:14px;padding:14px 18px;margin:-7px 0 20px;align-items:center;justify-content:space-between;color:#6d5a4e}
+.filter-panel.show{display:flex}
+.filter-panel button{border:0;background:none;color:#965a2c;font:600 14px "DM Sans"}
+.reference-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.reference-card{border-radius:24px;overflow:hidden;background:#fff;border:1px solid #efddcd;box-shadow:0 8px 26px #55301a0c}
+.reference-photo{display:block;height:auto;aspect-ratio:1.12/1;position:relative;background:#f4e9dc;overflow:hidden}
+.reference-photo .product-photo{width:100%;height:100%;object-fit:cover}
+.reference-photo svg{width:100%;height:100%}
+.reference-photo .product-tag{top:16px;left:16px;font-size:12px;padding:9px 15px}
+.reference-info{padding:18px 20px 20px}
+.product-title-link{color:#432718;text-decoration:none}
+.reference-info h3{font-size:23px;margin:7px 0}
+.reference-size{font-size:14px!important;color:#9a8b81!important;min-height:0!important;margin:6px 0 12px}
+.reference-info .pack-picker{margin:12px 0}
+.reference-info .pack-option{font-size:13px;padding:9px 15px}
+.reference-info .product-bottom{margin-top:14px}
+.reference-info .price{font-size:25px}
+.reference-info .sample-note{font-size:12px;margin-top:5px}
+.reference-info .add-btn{width:54px;height:54px;font-size:30px}
+.view-product{display:inline-block;margin-top:14px;color:#98602f;font-size:13px;font-weight:700;text-decoration:none}
+.detail-page{background:#fbf5ec}
+.product-detail-main{max-width:1240px;margin:auto;padding:24px clamp(16px,4vw,42px) 70px}
+.detail-crumb{color:#9a8270;font-size:13px;margin:0 0 20px}
+.detail-crumb a{color:#87512e;text-decoration:none}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:start}
+.detail-image{background:#fff;border-radius:24px;overflow:hidden;aspect-ratio:1/1}
+.detail-image img{display:block;width:100%;height:100%;object-fit:cover}
+.detail-image svg{width:100%;height:100%}
+.detail-copy{padding:20px 0}
+.detail-copy h1{font:600 clamp(34px,5vw,54px) "Playfair Display",serif;margin:10px 0 18px;color:#432718}
+.detail-description{font-size:17px;line-height:1.8;color:#756b65}
+.detail-price{font:600 38px "DM Sans";margin-top:28px;color:#432718}
+.tax-note{font-size:13px;color:#96877d}
+.detail-size-label{font-size:12px;letter-spacing:.2em;font-weight:700;color:#a56632;margin:30px 0 12px}
+.detail-size-label span{letter-spacing:0;color:#81736c;margin-left:10px}
+.detail-sizes{display:flex;gap:12px;flex-wrap:wrap}
+.detail-size{border:1.5px solid #dfc4aa;border-radius:15px;background:#fffaf4;padding:14px 18px;min-width:120px;color:#54321f;font:600 15px "DM Sans";text-align:left;cursor:pointer}
+.detail-size span{display:block;color:#928279;font-weight:400;margin-top:7px}
+.detail-size.active{border:2px solid #80502f;background:#f9eee4}
+.quantity-row{display:flex;align-items:center;gap:28px;margin:34px 0 22px;color:#65574f}
+.quantity-control{display:flex;align-items:center;border:1px solid #e5cbb4;border-radius:14px;background:#fff;overflow:hidden}
+.quantity-control button{width:48px;height:46px;border:0;background:#fff;color:#5b321e;font-size:21px}
+.quantity-control b{width:48px;text-align:center;border-left:1px solid #f0e1d3;border-right:1px solid #f0e1d3}
+.detail-add{width:100%;border:0;border-radius:15px;padding:18px;background:#4b2817;color:#fff;font:700 17px "DM Sans";cursor:pointer}
+.detail-note{font-size:12px;color:#98887c;line-height:1.6;margin-top:18px}
+.detail-missing{text-align:center;padding:90px 20px}
+@media(max-width:760px){
+ .catalog-intro{padding:22px 20px 18px}
+ .catalog-intro .ornament{margin:12px auto}
+ .catalog-section{padding:18px 16px 0}
+ .catalog-toolbar{align-items:flex-start;flex-direction:column;margin-bottom:18px}
+ .catalog-actions{width:100%;gap:9px}
+ .catalog-actions select{flex:1;min-width:0}
+ .reference-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .reference-photo{aspect-ratio:.88/1}
+ .reference-info{padding:13px 13px 16px}
+ .reference-info h3{font-size:17px}
+ .reference-info .price{font-size:20px}
+ .reference-info .add-btn{width:44px;height:44px;font-size:25px}
+ .reference-info .pack-picker{gap:5px}
+ .reference-info .pack-option{padding:7px 9px;font-size:11px}
+ .view-product{font-size:11px}
+ .product-detail-main{padding:16px 18px 50px}
+ .detail-layout{grid-template-columns:1fr;gap:18px}
+ .detail-image{aspect-ratio:1/1}
+ .detail-copy{padding:8px 0}
+ .detail-copy h1{font-size:36px}
+ .detail-description{font-size:16px}
+}
+@media(max-width:370px){
+ .reference-grid{gap:10px}
+ .reference-info{padding:11px}
+ .reference-info h3{font-size:15px}
+ .reference-info .pack-option{padding:6px 7px;font-size:10px}
+ .reference-info .add-btn{width:38px;height:38px}
+}
