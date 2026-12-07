@@ -10,7 +10,7 @@
 <body><main class="wrap">
 <div class="top"><a href="index.html">← Continue shopping</a></div>
 <h1>Checkout</h1><p>Thank you for choosing Vaibhavam Foods.</p>
-<section class="panel"><h2>Your order</h2><div id="items"></div><div class="line"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="line"><span>Delivery charge (India)</span><b id="delivery">₹60</b></div><div class="line total"><span>Grand total</span><span id="total">₹0</span></div><p class="note" id="deliveryNote">₹60 delivery charge on orders up to ₹1,000. Free delivery on orders above ₹1,000.</p><p class="note">Catalogue prices are samples and will be confirmed before the order is accepted.</p></section>
+<section class="panel"><h2>Your order</h2><div id="items"></div><div class="line"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="line"><span>Delivery charge (India)</span><b id="delivery">₹60</b></div><div class="line total"><span>Grand total</span><span id="total">₹0</span></div><p class="note" id="deliveryNote">₹60 delivery charge on orders of ₹1,000 or less. Free delivery on orders above ₹1,000.</p><p class="note">Catalogue prices are samples and will be confirmed before the order is accepted.</p></section>
 <form id="orderForm" class="panel">
 <h2>Delivery details</h2>
 <label for="name">Full name *</label><input id="name" required autocomplete="name">
@@ -31,8 +31,29 @@ const price=(p,g)=>p.prices?.[g]??Math.round(p.base*(g||250)/250);
 const money=n=>"₹"+Number(n).toLocaleString("en-IN");
 const weight=g=>g>=1000?(g/1000)+" kg":g+" g";
 const rows=cart.map(x=>{const p=products[x.id];if(!p)return null;const unit=price(p,x.grams||250);return {...x,name:p.name,unit,subtotal:unit*x.qty}}).filter(Boolean);
-const subtotal=rows.reduce((s,x)=>s+x.subtotal,0);\nconst delivery=subtotal>1000?0:60;\nconst total=subtotal+delivery;
+const subtotal=rows.reduce((s,x)=>s+x.subtotal,0);
+const delivery=subtotal>1000?0:60;
+const total=subtotal+delivery;
 document.getElementById("items").innerHTML=rows.length?rows.map(x=>'<div class="line"><span>'+x.name+(x.grams?' · '+weight(x.grams):'')+' × '+x.qty+'</span><b>'+money(x.subtotal)+'</b></div>').join(""):'<p class="error">Your bag is empty. Please add products first.</p>';
-document.getElementById("subtotal").textContent=money(subtotal);\ndocument.getElementById("delivery").textContent=delivery===0?"FREE":money(delivery);\ndocument.getElementById("total").textContent=money(total);\ndocument.getElementById("deliveryNote").textContent=subtotal>1000?"Free delivery on orders above ₹1,000.":"₹60 delivery charge on orders up to and including ₹1,000.";
-document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();if(!rows.length){alert("Your bag is empty.");return}const name=document.getElementById("name").value.trim(),mobile=document.getElementById("mobile").value.trim(),address=document.getElementById("address").value.trim(),email=document.getElementById("email").value.trim();const lines=rows.map(x=>'- '+x.name+(x.grams?' ('+weight(x.grams)+')':'')+' x '+x.qty+' = '+money(x.subtotal)).join("\n");const msg='Hello Vaibhavam Foods, I would like to place an order request.\n\nName: '+name+'\nMobile: '+mobile+'\nEmail: '+(email||'Not provided')+'\nAddress: '+address+'\n\nItems:\n'+lines+'\n\nSubtotal: '+money(subtotal)+'\nDelivery: '+(delivery===0?'FREE':money(delivery))+'\nGrand total: '+money(total)+'\nPayment: Cash on Delivery\n\nPlease confirm availability, final price and delivery charges.';window.open('https://wa.me/919948921870?text='+encodeURIComponent(msg),'_blank','noopener');});
+document.getElementById("subtotal").textContent=money(subtotal);
+document.getElementById("delivery").textContent=delivery===0?"FREE":money(delivery);
+document.getElementById("total").textContent=money(total);
+document.getElementById("deliveryNote").textContent=subtotal>1000?"Free delivery on orders above ₹1,000.":"₹60 delivery charge on orders of ₹1,000 or less.";
+document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();if(!rows.length){alert("Your bag is empty.");return}const name=document.getElementById("name").value.trim(),mobile=document.getElementById("mobile").value.trim(),address=document.getElementById("address").value.trim(),email=document.getElementById("email").value.trim();const lines=rows.map(x=>'- '+x.name+(x.grams?' ('+weight(x.grams)+')':'')+' x '+x.qty+' = '+money(x.subtotal)).join("
+");const msg='Hello Vaibhavam Foods, I would like to place an order request.
+
+Name: '+name+'
+Mobile: '+mobile+'
+Email: '+(email||'Not provided')+'
+Address: '+address+'
+
+Items:
+'+lines+'
+
+Subtotal: '+money(subtotal)+'
+Delivery: '+(delivery===0?'FREE':money(delivery))+'
+Grand total: '+money(total)+'
+Payment: Cash on Delivery
+
+Please confirm availability and final price.';window.open('https://wa.me/919948921870?text='+encodeURIComponent(msg),'_blank','noopener');});
 </script></body></html>
