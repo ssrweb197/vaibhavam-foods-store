@@ -84,7 +84,7 @@ if(detailRoot){
   document.getElementById("detailAdd").onclick=()=>addToCart(p.id,grams,qty);
  }
 }
-const checkoutBtn=document.getElementById("checkoutBtn");if(checkoutBtn)checkoutBtn.onclick=()=>alert("Checkout is not active yet. Secure payment and order fulfilment will be configured before accepting orders.");
+const checkoutBtn=document.getElementById("checkoutBtn");if(checkoutBtn)checkoutBtn.onclick=()=>{if(!cart.length){alert("Your bag is empty.");return;}location.href="checkout.html";};
 const yearEl=document.getElementById("year");if(yearEl)yearEl.textContent=new Date().getFullYear();
 render();saveCart();
 
