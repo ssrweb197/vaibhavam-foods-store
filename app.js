@@ -60,9 +60,13 @@ if(favFilter)favFilter.onchange=()=>render(favFilter.checked?pageProducts.filter
 const clearFilters=document.getElementById("clearFilters");
 if(clearFilters)clearFilters.onclick=()=>{if(favFilter)favFilter.checked=false;render(pageProducts)};
 const sortProducts=document.getElementById("sortProducts");if(sortProducts)sortProducts.onchange=e=>{let list=[...pageProducts];if(e.target.value==="low")list.sort((a,b)=>(a.basePrice||a.price)-(b.basePrice||b.price));if(e.target.value==="high")list.sort((a,b)=>(b.basePrice||b.price)-(a.basePrice||a.price));if(e.target.value==="new")list.reverse();render(list)};
-const searchToggle=document.getElementById("searchToggle");if(searchToggle)searchToggle.onclick=()=>{document.getElementById("searchPanel").classList.add("show");document.getElementById("searchInput").focus()};
-const searchClose=document.getElementById("searchClose");if(searchClose)searchClose.onclick=()=>document.getElementById("searchPanel").classList.remove("show");
-const searchInput=document.getElementById("searchInput");if(searchInput)searchInput.oninput=e=>{const q=e.target.value.toLowerCase();render(pageProducts.filter(p=>(p.name+" "+p.category+" "+p.description).toLowerCase().includes(q)))};
+const searchPanel=document.getElementById("searchPanel"),searchToggle=document.getElementById("searchToggle"),searchClose=document.getElementById("searchClose"),searchInput=document.getElementById("searchInput"),searchResults=document.getElementById("searchResults");
+function closeSearch(){if(searchPanel)searchPanel.classList.remove("show");if(searchInput)searchInput.value="";if(searchResults)searchResults.innerHTML="";}
+if(searchToggle)searchToggle.onclick=()=>{if(searchPanel){searchPanel.classList.add("show");if(searchInput)searchInput.focus();}};
+if(searchClose)searchClose.onclick=closeSearch;
+if(searchPanel)searchPanel.addEventListener("click",e=>{if(e.target===searchPanel)closeSearch();});
+if(searchInput)searchInput.oninput=e=>{const q=e.target.value.trim().toLowerCase();if(!searchResults)return;if(!q){searchResults.innerHTML="";return;}const matches=products.filter(p=>(p.name+" "+p.category+" "+(p.description||"")).toLowerCase().includes(q));searchResults.innerHTML=matches.length?matches.map(p=>`<a class="search-result" href="product.html?id=${p.id}"><span><strong>${p.name}</strong><small>${p.category}</small></span><b>${money(priceFor(p,p.grams?250:250))}</b></a>`).join(""):`<p class="search-empty">No products found for “${q.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}”. Try Podulu, Pachhallu or Pindivantalu.</p>`;};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSearch();});
 const detailRoot=document.getElementById("productDetail");
 if(detailRoot){
  const id=Number(new URLSearchParams(location.search).get("id")),p=products.find(x=>x.id===id);
