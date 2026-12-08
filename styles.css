@@ -235,3 +235,8 @@
 /* Cover the stray letter on the right of the central grandmother artwork */
 .home-hero-photo{position:relative;overflow:hidden}
 .hero-artifact-mask{position:absolute;z-index:5;left:69%;top:22%;width:9%;height:30%;background:#f2e4d5;border-radius:3px;pointer-events:none}
+
+
+/* Hide only the stray V-shaped mark beside the header illustration, keeping the rokali visible */
+.brand-art{position:relative!important;overflow:visible!important}
+.brand-art::after{content:"";position:absolute;z-index:4;right:0;top:12%;width:16%;height:43%;background:var(--cream);pointer-events:none}
