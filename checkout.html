@@ -25,7 +25,7 @@
 </form><a class="back" href="index.html">Back to store</a>
 </main>
 <script>
-const products={1:{name:"Kandi Podi",base:149},2:{name:"Karivepaku Podi",base:159},3:{name:"Nuvvula Podi",base:169},4:{name:"Palli Podi",base:149},7:{name:"Idli Podi",prices:{100:110,250:235,500:450}},5:{name:"Andhra Avakaya",base:199},6:{name:"Traditional Ariselu",base:249}};
+const products={1:{name:"Kandi Podi",base:149},2:{name:"Karivepaku Podi",base:159},3:{name:"Nuvvula Podi",base:169},4:{name:"Palli Podi",base:149},7:{name:"Idli Podi",prices:{100:110,250:235,500:450}},5:{name:"Andhra Avakaya",base:199},8:{name:"Tomato Pickle",base:199},9:{name:"Gongura Pickle",base:199},10:{name:"Ginger Pickle",base:199},11:{name:"Mint Pickle",base:199},6:{name:"Traditional Ariselu",base:249},12:{name:"Traditional Mixture",base:179},13:{name:"Boondi",base:169},14:{name:"Sev",base:179},15:{name:"Chekkalu",base:179}};
 const money=n=>"₹"+Number(n).toLocaleString("en-IN"),weight=g=>g>=1000?(g/1000)+" kg":g+" g";
 let cart=[];try{cart=JSON.parse(localStorage.getItem("vaibhavamCart")||"[]")}catch(e){cart=[]}
 const price=(p,g)=>p.prices?.[g]??Math.round(p.base*(g||250)/250);
