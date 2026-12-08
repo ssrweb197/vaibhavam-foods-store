@@ -202,3 +202,9 @@
 .home-hero-photo>.podi-fall:after{width:3px;height:3px;opacity:.65;box-shadow:25px 70px #d18a38,85px 28px #a84f1d,145px 85px #c77a2d,205px 40px #8d3e19,265px 95px #d18a38,325px 32px #a84f1d,385px 78px #c77a2d,445px 18px #8d3e19,505px 88px #d18a38,565px 36px #a84f1d,625px 74px #c77a2d,685px 26px #8d3e19,745px 92px #d18a38,805px 42px #a84f1d;animation-duration:5.3s;animation-delay:-2s}
 @keyframes podiRain{from{transform:translateY(-10px)}to{transform:translateY(470px)}}
 @media(prefers-reduced-motion:reduce){.home-hero-photo>.podi-fall{display:none}}
+
+
+/* Slow circular rotation for the idli plate hero photo */
+.home-hero-photo>img{transform:scale(1.22);animation:idliPlateSpin 28s linear infinite;will-change:transform}
+@keyframes idliPlateSpin{from{transform:scale(1.22) rotate(0deg)}to{transform:scale(1.22) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.home-hero-photo>img{animation:none;transform:none}}
