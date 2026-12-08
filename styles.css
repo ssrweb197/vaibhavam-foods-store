@@ -222,3 +222,16 @@
 .brand-art img{display:block;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;object-position:left center!important;clip-path:inset(0 22% 0 0)}
 .footer-brand-lockup>img{object-fit:contain!important;clip-path:inset(0 22% 0 0)}
 @media(max-width:600px){.brand-art{width:62px;height:65px;flex-basis:62px}.brand-art img{width:100%!important;height:100%!important}}
+
+
+/* Final header logo sizing: keep the complete grinding-stone and hand visible */
+.brand-art{width:88px!important;height:78px!important;flex:0 0 88px!important;overflow:visible!important}
+.brand-art img{display:block;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;object-position:center!important;clip-path:none!important}
+@media(max-width:800px){
+ .brand-art{width:88px!important;height:78px!important;flex-basis:88px!important}
+ .brand-art img{width:100%!important;height:100%!important;clip-path:none!important}
+}
+
+/* Cover the stray letter on the right of the central grandmother artwork */
+.home-hero-photo{position:relative;overflow:hidden}
+.hero-artifact-mask{position:absolute;z-index:5;left:69%;top:22%;width:9%;height:30%;background:#f2e4d5;border-radius:3px;pointer-events:none}
