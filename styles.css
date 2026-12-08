@@ -215,3 +215,9 @@
 .footer-brand-lockup>img{display:block;width:38px;height:38px;max-width:38px;object-fit:contain}
 .footer-brand-lockup .footer-brand{font:700 32px "Playfair Display";line-height:1;color:#e7b44f}
 .footer-brand-lockup .footer-brand small{display:block;margin-top:4px;font:600 11px "DM Sans";letter-spacing:.4em}
+
+
+/* Crop the stray wordmark fragment baked into the grandmother illustration */
+.brand-art,.footer-brand-lockup>img{overflow:hidden}
+.brand-art img{width:155%!important;max-width:none!important;height:100%!important;object-fit:cover!important;object-position:left center!important}
+.footer-brand-lockup>img{object-fit:cover!important;object-position:left center!important}
