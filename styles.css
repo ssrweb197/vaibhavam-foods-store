@@ -217,7 +217,8 @@
 .footer-brand-lockup .footer-brand small{display:block;margin-top:4px;font:600 11px "DM Sans";letter-spacing:.4em}
 
 
-/* Crop the stray wordmark fragment baked into the grandmother illustration */
-.brand-art,.footer-brand-lockup>img{overflow:hidden}
-.brand-art img{width:155%!important;max-width:none!important;height:100%!important;object-fit:cover!important;object-position:left center!important}
-.footer-brand-lockup>img{object-fit:cover!important;object-position:left center!important}
+/* Keep the full grandmother illustration visible and trim only the stray right-side letter */
+.brand-art{width:62px;height:65px;display:block;overflow:hidden;flex:0 0 62px}
+.brand-art img{display:block;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;object-position:left center!important;clip-path:inset(0 22% 0 0)}
+.footer-brand-lockup>img{object-fit:contain!important;clip-path:inset(0 22% 0 0)}
+@media(max-width:600px){.brand-art{width:62px;height:65px;flex-basis:62px}.brand-art img{width:100%!important;height:100%!important}}
