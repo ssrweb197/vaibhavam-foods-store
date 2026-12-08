@@ -192,3 +192,13 @@
 .vf-review-strip h3{font-size:24px}
 .vf-review-mark{font-size:34px;color:#b77a42}
 @media(max-width:650px){.vf-product-notes{margin-top:38px;padding:25px 14px;border-radius:20px}.vf-notes-grid{grid-template-columns:1fr;gap:10px}.vf-note-card{min-height:0;padding:18px}.vf-review-strip{padding:19px;align-items:flex-start}}
+
+
+/* Gentle podi sprinkle animation on homepage hero */
+.home-hero-photo{isolation:isolate;position:relative;overflow:hidden}
+.home-hero-photo>img{transform:scale(1.015);animation:podiHeroBreath 8s ease-in-out infinite alternate}
+.podi-fall{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;background-image:radial-gradient(ellipse at center,#a84f1d 0 2px,transparent 2.8px),radial-gradient(ellipse at center,#d18a38 0 1.8px,transparent 2.7px),radial-gradient(ellipse at center,#8d3e19 0 1.5px,transparent 2.5px);background-size:83px 97px,117px 131px,151px 113px;background-position:12px -110px,42px -170px,5px -220px;opacity:0;animation:podiSprinkle 5.8s ease-in infinite}
+.podi-fall:after{content:"";position:absolute;inset:-20% 0 0;background-image:radial-gradient(ellipse at center,#b75b25 0 2px,transparent 2.8px),radial-gradient(ellipse at center,#e0a34e 0 1.6px,transparent 2.4px);background-size:103px 119px,137px 101px;background-position:25px -80px,70px -150px;animation:podiSprinkle 7.2s 1.1s ease-in infinite;opacity:.75}
+@keyframes podiSprinkle{0%{transform:translateY(-18%) rotate(0deg);opacity:0}12%{opacity:.48}78%{opacity:.36}100%{transform:translateY(55%) rotate(5deg);opacity:0}}
+@keyframes podiHeroBreath{from{transform:scale(1.015)}to{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.home-hero-photo>img,.podi-fall,.podi-fall:after{animation:none!important}.podi-fall{display:none}}
