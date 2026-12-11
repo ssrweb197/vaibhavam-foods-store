@@ -1,0 +1,19 @@
+{
+  "name": "Vaibhavam Foods — సంప్రదాయ వైభవం",
+  "short_name": "Vaibhavam",
+  "description": "Explore traditional Telugu podulu, pachhallu and pindivantalu.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f1e7",
+  "theme_color": "#321b10",
+  "icons": [
+    {
+      "src": "/vaibhavam-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
