@@ -257,3 +257,15 @@
 .bag-logo{display:block;width:46px;height:46px;overflow:visible}
 .bag-btn{min-width:54px;min-height:54px}
 @media(max-width:600px){.bag-logo{width:46px;height:46px}}
+
+/* Vaibhavam Foods home-screen install card */
+.vf-install-card{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:26px auto 4px;padding:18px 20px;max-width:1120px;border:1px solid #e7c98c;border-radius:18px;background:linear-gradient(110deg,#fff5df 0%,#f8ead6 48%,#f3e6d7 100%);box-shadow:0 9px 26px rgba(77,39,20,.09)}
+.vf-install-copy{display:flex;align-items:center;gap:13px;min-width:0}
+.vf-install-mark{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#6b301e,#b77a36);color:#fff3d5;font-size:25px}
+.vf-install-copy strong{display:block;color:#492517;font-family:"Playfair Display",Georgia,serif;font-size:17px}
+.vf-install-copy small{display:block;color:#795b45;font-size:13px;margin-top:4px}
+.vf-install-actions{display:flex;gap:9px;flex-wrap:wrap}
+.vf-install-actions .btn{white-space:nowrap}
+.vf-install-help{background:transparent;border:1px solid #8b5a36;color:#704128;border-radius:8px;padding:12px 17px;font:600 1rem "DM Sans",sans-serif;cursor:pointer}
+.vf-install-card[hidden]{display:none!important}
+@media(max-width:650px){.vf-install-card{margin:18px 14px 4px;padding:15px;align-items:flex-start;flex-direction:column}.vf-install-copy strong{font-size:16px}.vf-install-actions{width:100%}.vf-install-actions .btn{flex:1;text-align:center;padding:12px 13px}}
